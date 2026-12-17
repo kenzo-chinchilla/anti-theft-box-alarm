@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anti-Theft Box Alarm – Kenzo Chinchilla</title>
+<meta name="claude:search" content="A student engineering portfolio for an Anti-Theft Box Alarm built on a Raspberry Pi Pico. It walks through four checkpoints: team and project, project plan with a hand-drawn flowchart and enclosure sketch, electronics and logic, and the finished laser-cut plywood enclosure. Warm plywood tones with photos of the breadboard and box.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3e7cf,#1a1612);--panel:light-dark(#fffaf0,#24201b);--ink:light-dark(#1d1a16,#f1e8d8);--mute:light-dark(#5b5247,#b9ac98);--burn:light-dark(#6b3f1d,#d9a46e);--red:#d7261e;--line:light-dark(#dccaa6,#3a332b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0 0 .5em}
+h1{font-size:clamp(38px,6vw,56px);font-weight:800}
+h2{font-size:clamp(30px,4.2vw,44px);font-weight:800}
+h3{font-size:20px;font-weight:700;margin-top:1.4em}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit}
+img{display:block;width:100%;height:auto;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg)}
+nav .wrap{display:flex;gap:6px 22px;align-items:center;overflow-x:auto;white-space:nowrap;padding-block:12px}
+nav b{font-family:Archivo;margin-inline-end:auto}
+nav a{text-decoration:none;font-size:14px;padding:8px 0;opacity:.85}
+nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
+@media(max-width:900px){nav{position:static}}
+.hero{padding:48px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center}
+.hero p.lead{font-size:19px;color:var(--mute)}
+.tag{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:14px;padding:4px 10px;border-radius:4px;margin-bottom:16px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.facts div{border-top:3px solid var(--burn);padding-top:8px;font-size:14px;color:var(--mute)}
+.facts strong{display:block;font-family:Archivo;font-size:22px;color:var(--ink)}
+.hero figure{margin:0;position:relative}
+.hero figure img{aspect-ratio:4/3.6;object-fit:cover;object-position:center 60%;box-shadow:0 18px 40px -18px rgba(60,30,10,.5)}
+section.cp{padding:64px 0;border-top:1px solid var(--line)}
+section.cp:nth-of-type(even){background:var(--panel)}
+.cpno{font-family:Archivo;font-weight:700;color:var(--red);font-size:16px;margin-bottom:6px}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:start}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0 8px}
+.team div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:16px}
+section.cp:nth-of-type(odd) .team div{background:var(--panel)}
+.team div.me{border:2px solid var(--red)}
+.team strong{display:block;font-family:Archivo;font-size:18px}
+.team span{font-size:14px;color:var(--mute)}
+ul{padding-inline-start:1.2em;margin:0 0 1em}li{margin:.25em 0}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.steps div{border-left:4px solid var(--burn);padding:6px 0 6px 12px}
+.steps div.alarm{border-color:var(--red)}
+.steps strong{display:block;font-family:Archivo;font-size:18px}
+.steps span{font-size:14.5px;color:var(--mute)}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:20px}
+.spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}
+.spec div{font-size:14px;color:var(--mute)}
+.spec strong{display:block;font-family:Archivo;font-size:24px;color:var(--burn)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0 16px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Archivo}
+.code{position:relative;margin:12px 0 8px}
+.code pre{background:#1d1a16;color:#f1e8d8;padding:18px;border-radius:8px;max-height:520px;overflow:auto;font:13.5px/1.5 ui-monospace,Consolas,monospace;margin:0}
+.code button{position:absolute;top:10px;right:22px;min-height:44px;padding:0 14px;border:0;border-radius:6px;background:var(--red);color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
+.code button:focus-visible{outline:3px solid var(--burn);outline-offset:2px}
+.pass{display:inline-block;background:light-dark(#dcefd9,#1f3a22);color:light-dark(#1d5a25,#9ee0a6);font-weight:600;font-size:13px;padding:2px 9px;border-radius:4px}
+.note{font-size:14.5px;color:var(--mute)}
+code{font:.92em ui-monospace,Consolas,monospace}
+.sim{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:24px;margin:16px 0 24px}
+.face{background:#c9a26b;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.04) 0 2px,transparent 2px 9px);border-radius:6px;padding:22px;box-shadow:inset 0 0 0 2px #8a5a2b}
+.lcd{display:grid;background:#3a6fd8;color:#e8f1ff;font:600 20px/1.35 ui-monospace,Consolas,monospace;padding:10px 14px;border-radius:4px;box-shadow:inset 0 0 0 4px #1b2f5e;min-height:76px;letter-spacing:.04em}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:16px;color:#2b1a0b;font-weight:600}
+.row small{font-size:13px;margin-inline-end:10px}
+.led{width:20px;height:20px;border-radius:50%;border:2px solid #2b1a0b;background:#4a3a2a}
+.led.g.on{background:#3ee06a;box-shadow:0 0 12px #3ee06a}
+.led.r.on{background:#ff3b30;box-shadow:0 0 12px #ff3b30}
+.buzz{margin-inline-start:auto;font-size:13px;padding:4px 10px;border-radius:4px;background:#2b1a0b;color:#c9a26b}
+.buzz.on{background:var(--red);color:#fff}
+.ctrl{display:grid;gap:10px}
+.ctrl button{min-height:48px;border:0;border-radius:6px;font:600 16px Inter,sans-serif;cursor:pointer;background:var(--ink);color:var(--bg)}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ctrl .key{border:2px solid #2b1a0b}
+.ctrl .key[data-k=R]{background:#d7261e;color:#fff}
+.ctrl .key[data-k=W]{background:#f6f3ec;color:#1d1a16}
+.ctrl .key[data-k=B]{background:#2d5fd3;color:#fff}
+.ctrl .key:active{transform:translateY(2px)}
+.ctrl button[aria-pressed=true]{background:var(--burn);color:var(--bg)}
+.ctrl button:focus-visible{outline:3px solid var(--burn);outline-offset:2px}
+.snd{font-size:14px;display:flex;gap:8px;align-items:center;min-height:32px}
+.hint{font-size:14.5px;color:var(--mute);margin:0;min-height:3em}
+@media(max-width:820px){.sim{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--ink);color:var(--bg);padding:28px 0;font-size:14px}
+@media(max-width:820px){.hero .wrap,.two,.gal{grid-template-columns:minmax(0,1fr)}.team,.steps{grid-template-columns:minmax(0,1fr)}.spec{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav><div class="wrap">
+  <b>Kenzo Chinchilla</b>
+  <a href="#team">Checkpoint 0 · Team</a>
+  <a href="#plan">Checkpoint 1 · Plan</a>
+  <a href="#electronics">Checkpoint 2 · Electronics</a>
+  <a href="#showcase">Final showcase</a>
+  <a href="#demo">Try it</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="tag">GE1501 Cornerstone of Engineering 1 · Group project</span>
+    <h1>Anti-Theft Box Alarm</h1>
+    <p class="lead">A laser-cut valuables box that knows when it has been picked up. A downward-facing sensor watches the table, and the moment the box leaves it while armed, a buzzer and red light go off — and keep going until the owner disarms it.</p>
+    <p>Built on a Raspberry Pi Pico by team <strong>Cool Team Ultra</strong>. I owned the <strong>passcode buttons and status LEDs</strong> and drew the system flowchart.</p>
+    <div class="facts">
+      <div><strong>Pico</strong>Raspberry Pi Pico controller</div>
+      <div><strong>8×4×3 in</strong>Laser-cut plywood box</div>
+      <div><strong>3</strong>Team members, one component each</div>
+    </div>
+  </div>
+  <figure>
+    <img src="img/final-enclosure.jpg" alt="Finished laser-cut plywood box with a blue LCD window and red, white and blue buttons on the front">
+    <figcaption>The finished enclosure: LCD status window and front-panel buttons.</figcaption>
+  </figure>
+</div></header>
+
+<section class="cp" id="team"><div class="wrap">
+  <div class="cpno">Checkpoint 0</div>
+  <h2>Team and project</h2>
+  <div class="two">
+    <div>
+      <h3>The problem</h3>
+      <p>Small valuables like jewellery, cash, passports and keepsakes are often kept in portable boxes on desks or tables. A box like that can be picked up and carried off in seconds, and the owner may not notice until much later. A lock only slows down <em>opening</em> the box — it does nothing to stop someone <em>carrying it away</em>.</p>
+      <h3>Our project</h3>
+      <p>The Anti-Theft Box Alarm closes that gap: a box that detects when it is lifted off its surface and sounds an alarm right away, giving immediate sound and light feedback so the owner or anyone nearby knows something is wrong.</p>
+      <h3>Who it is for</h3>
+      <ul>
+        <li>College students in dorms or shared apartments</li>
+        <li>Roommates or family members who want extra security at home</li>
+        <li>Small business owners keeping cash or documents on a counter or desk</li>
+      </ul>
+      <p>All of them want a low-cost, simple security layer that needs no app, no Wi-Fi and no installation.</p>
+    </div>
+    <div>
+      <h3>The team: Cool Team Ultra</h3>
+      <p>Three members, each owning one component: the obstacle sensor, the buzzer, and the arm/disarm buttons with status LEDs.</p>
+      <div class="team" style="grid-template-columns:minmax(0,1fr)">
+        <div class="me"><strong>My role</strong><span>Component owner: arm/disarm passcode buttons and status LEDs. Drew the system flowchart and helped come up with the project idea.</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="cp" id="plan"><div class="wrap">
+  <div class="cpno">Checkpoint 1</div>
+  <h2>Project plan</h2>
+  <div class="two">
+    <div>
+      <h3>How it will work</h3>
+      <ul>
+        <li>An obstacle sensor is mounted in the base of the box, facing down through a cutout in the bottom panel.</li>
+        <li>While the box sits on a table, the sensor detects the surface below it.</li>
+        <li>When the box is lifted, the surface is no longer detected and the buzzer sounds.</li>
+        <li>The user arms and disarms the system with a button on the outside of the box.</li>
+        <li>The system reports its state through status lights (later an LCD as well).</li>
+      </ul>
+      <h3>Planned features</h3>
+      <ul>
+        <li>Lift detection with a downward-facing obstacle sensor</li>
+        <li>Audible buzzer alarm when the box is lifted while armed</li>
+        <li>Arm/disarm button on the exterior</li>
+        <li>Status indicator showing whether the system is armed</li>
+        <li>Laser-cut enclosure with a sensor cutout</li>
+      </ul>
+      <h3>Timeline</h3>
+      <table class="stack">
+        <thead><tr><th>Week</th><th>Milestone</th></tr></thead>
+        <tbody>
+          <tr><td>Nov 17–22</td><td>Project idea, problem statement, logic, flowchart and enclosure sketch (design steps 1–2 complete); components assigned</td></tr>
+          <tr><td>Late Nov</td><td>Each member wires and codes their component; breadboard integration</td></tr>
+          <tr><td>Early Dec</td><td>AutoCAD enclosure, laser cutting, final assembly</td></tr>
+          <tr><td>Dec 9</td><td>Final showcase</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure>
+      <img src="img/flowchart.jpg" alt="Hand-drawn flowchart: Start, button pressed, armed and sensor enabled, button pressed again, table detected, buzzer on and red LED or buzzer off and green LED, disarmed">
+      <figcaption>My hand-drawn flowchart of the alarm logic: arm on a button press, check the table, alarm with buzzer and red LED when it disappears, disarm on a second press.</figcaption>
+    </figure>
+  </div>
+  <div class="gal" style="grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center">
+    <figure>
+      <img src="img/enclosure-sketch.jpg" alt="Hand sketch of the enclosure: front view with status LED and arm/disarm button, side cross-section with Pico, buzzer and downward sensor above the table surface">
+      <figcaption>The team's rough enclosure sketch: front view with status LED and arm/disarm button; side cross-section with the Pico, buzzer and downward-facing sensor.</figcaption>
+    </figure>
+    <div>
+      <h3>From sketch to plan</h3>
+      <p>The sketch fixed the key layout decisions early: controls and status on the front panel where the owner can reach them, the Pico and buzzer up top inside the box, and the sensor at the bottom looking through the base at the table, with small feet keeping a gap so the sensor has a clear view.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="cp" id="electronics"><div class="wrap">
+  <div class="cpno">Checkpoint 2</div>
+  <h2>Electronics and code</h2>
+  <div class="two">
+    <div>
+      <h3>The behaviour we coded</h3>
+      <div class="steps">
+        <div><strong>Disarmed</strong><span>Everything off. A press of any button arms the box.</span></div>
+        <div><strong>Armed</strong><span>Green LED on; the sensor watches the table surface.</span></div>
+        <div class="alarm"><strong>Alarm</strong><span>Box lifted: green LED off, red LED blinks, buzzer sounds.</span></div>
+      </div>
+      <p>When the box is lifted and the sensor stops seeing the surface, the Pico switches the green LED off, starts blinking the red LED and sounds the buzzer through a transistor. The alarm <strong>latches</strong> — it keeps going even if the box is put back down, so a thief can't silence it just by returning the box to the table.</p>
+      <p>To turn it off, the owner enters a <strong>4-press passcode</strong> on the red, white and blue front buttons, which disarms the system and turns off all lights and sound. A wrong code changes nothing: the alarm keeps going and the LCD shows "Wrong code". A half-entered code is cleared after 5 seconds.</p>
+      <h3>My component: passcode buttons and status LEDs</h3>
+      <p>I owned the user-facing side of the system. The three buttons are the only way to arm and disarm the alarm: any press arms it, but disarming needs the exact sequence, so a thief can't stop it by mashing buttons. Each button is debounced separately so one press counts once, and the LCD shows a star for each digit entered. The green and red LEDs show the state at a glance: steady green for armed, blinking red for alarm, all off for disarmed.</p>
+      <h3>Wiring</h3>
+      <table class="stack">
+        <thead><tr><th>Part</th><th>Connects to</th></tr></thead>
+        <tbody>
+          <tr><td>Red, white, blue buttons (mine)</td><td>GP20, GP21, GP22; other legs to GND (internal pull-ups)</td></tr>
+          <tr><td>Green LED (mine)</td><td>GP16 through a 220 Ω resistor</td></tr>
+          <tr><td>Red LED (mine)</td><td>GP17 through a 220 Ω resistor</td></tr>
+          <tr><td>Buzzer</td><td>GP18 → 1 kΩ → NPN transistor base; buzzer on the collector</td></tr>
+          <tr><td>Obstacle sensor</td><td>OUT to GP19, VCC to 3.3 V, GND</td></tr>
+          <tr><td>16×2 LCD (I2C)</td><td>SDA GP0, SCL GP1</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure>
+      <img src="img/breadboard.jpg" alt="Breadboard with Raspberry Pi Pico, buzzer, push button, red and green LEDs and an obstacle sensor module on jumper wires">
+      <figcaption>The full circuit integrated on one breadboard: Pico, buzzer, arm/disarm button, red and green LEDs, and the obstacle sensor module (top left).</figcaption>
+    </figure>
+  </div>
+  <h3>Code (MicroPython, main.py)</h3>
+  <p>The program runs as a three-state machine: <strong>Disarmed → Armed → Alarm</strong>. The sensor must lose the surface for 200 ms before it counts as a lift, which filters out bumps. Button presses are collected into a code entry and compared with the stored passcode once four have been entered.</p>
+  <div class="code"><button id="copy" type="button">Copy code</button><pre><code id="src"># Anti-Theft Box Alarm - Raspberry Pi Pico (MicroPython)
+# Any button press arms the box. If the box is lifted while armed, the alarm
+# latches: red LED blinks and buzzer sounds until the correct passcode is
+# entered on the red / white / blue buttons. A wrong code changes nothing.
+
+from machine import Pin, I2C
+import time
+
+# ---- Pins (match these to your wiring) ----
+SENSOR_PIN = 19   # IR obstacle sensor OUT (LOW = surface detected)
+BUTTON_PINS = {&quot;R&quot;: 20, &quot;W&quot;: 21, &quot;B&quot;: 22}   # buttons to GND (internal pull-ups)
+GREEN_PIN = 16    # green &quot;armed&quot; LED (through 220 ohm resistor)
+RED_PIN = 17      # red &quot;alarm&quot; LED (through 220 ohm resistor)
+BUZZER_PIN = 18   # NPN transistor base (through 1k resistor) -&gt; buzzer
+
+PASSCODE = [&quot;R&quot;, &quot;W&quot;, &quot;B&quot;, &quot;R&quot;]   # change to your own sequence
+LIFT_CONFIRM_MS = 200     # surface must be missing this long to count as a lift
+ENTRY_TIMEOUT_MS = 5000   # a half-entered code is cleared after this long
+DEBOUNCE_MS = 50
+BLINK_MS = 250
+
+sensor = Pin(SENSOR_PIN, Pin.IN, Pin.PULL_UP)
+buttons = {name: Pin(n, Pin.IN, Pin.PULL_UP) for name, n in BUTTON_PINS.items()}
+green = Pin(GREEN_PIN, Pin.OUT)
+red = Pin(RED_PIN, Pin.OUT)
+buzzer = Pin(BUZZER_PIN, Pin.OUT)
+
+# ---- Optional 16x2 I2C LCD (needs lcd_api.py + pico_i2c_lcd.py on the Pico) ----
+lcd = None
+try:
+    from pico_i2c_lcd import I2cLcd
+    i2c = I2C(0, sda=Pin(0), scl=Pin(1), freq=400000)
+    lcd = I2cLcd(i2c, i2c.scan()[0], 2, 16)
+except Exception:
+    lcd = None  # runs fine without the LCD
+
+
+def show(line1, line2=&quot;&quot;):
+    print(line1, &quot;|&quot;, line2)
+    if lcd:
+        lcd.clear()
+        lcd.putstr(line1[:16])
+        lcd.move_to(0, 1)
+        lcd.putstr(line2[:16])
+
+
+DISARMED, ARMED, ALARM = &quot;DISARMED&quot;, &quot;ARMED&quot;, &quot;ALARM&quot;
+TITLE = {DISARMED: &quot;Disarmed&quot;, ARMED: &quot;ARMED&quot;, ALARM: &quot;!! ALARM !!&quot;}
+
+
+def set_state(new_state):
+    global state, lift_start, entry
+    state = new_state
+    lift_start = None
+    entry = []
+    red.off()
+    buzzer.off()
+    green.value(new_state == ARMED)
+    if new_state == DISARMED:
+        show(&quot;Disarmed&quot;, &quot;Press to arm&quot;)
+    elif new_state == ARMED:
+        show(&quot;ARMED&quot;, &quot;Code to disarm&quot;)
+    else:
+        show(&quot;!! ALARM !!&quot;, &quot;Enter code&quot;)
+
+
+def surface_detected():
+    return sensor.value() == 0
+
+
+# ---- Button edge detection (one debounced press per button) ----
+last_value = {name: 1 for name in buttons}
+last_edge = {name: 0 for name in buttons}
+
+
+def read_press():
+    &quot;&quot;&quot;Return &#x27;R&#x27;, &#x27;W&#x27; or &#x27;B&#x27; once per clean press, else None.&quot;&quot;&quot;
+    now = time.ticks_ms()
+    for name, pin in buttons.items():
+        value = pin.value()
+        if value != last_value[name] and time.ticks_diff(now, last_edge[name]) &gt; DEBOUNCE_MS:
+            last_edge[name] = now
+            last_value[name] = value
+            if value == 0:
+                return name
+    return None
+
+
+state = DISARMED
+lift_start = None
+entry = []
+entry_ms = 0
+set_state(DISARMED)
+
+while True:
+    now = time.ticks_ms()
+    key = read_press()
+
+    if key:
+        if state == DISARMED:
+            set_state(ARMED)                      # any button arms
+        else:
+            entry.append(key)
+            entry_ms = now
+            if len(entry) &lt; len(PASSCODE):
+                show(TITLE[state], &quot;Code: &quot; + &quot;*&quot; * len(entry))
+            elif entry == PASSCODE:
+                set_state(DISARMED)               # right code: disarm, alarm off
+            else:
+                entry = []
+                show(TITLE[state], &quot;Wrong code&quot;)  # wrong code: nothing changes
+
+    if entry and time.ticks_diff(now, entry_ms) &gt; ENTRY_TIMEOUT_MS:
+        entry = []                                # abandoned entry is cleared
+        show(TITLE[state], &quot;Enter code&quot;)
+
+    if state == ARMED:
+        if surface_detected():
+            lift_start = None
+        elif lift_start is None:
+            lift_start = now
+        elif time.ticks_diff(now, lift_start) &gt;= LIFT_CONFIRM_MS:
+            set_state(ALARM)                      # box lifted: alarm latches
+
+    if state == ALARM:
+        on = (now // BLINK_MS) % 2 == 0
+        red.value(on)
+        buzzer.on()                               # stays on even if box is put back
+
+    time.sleep_ms(10)</code></pre></div>
+  <h3>Testing</h3>
+  <p>The code was tested with a small Python script (<code>test_main.py</code>) that runs <code>main.py</code> unchanged on a computer, with the Pico's pins and clock replaced by simulated ones. Each test feeds in button presses and sensor readings at set times, then checks the state and the LED and buzzer outputs.</p>
+  <table class="stack">
+    <thead><tr><th>Test</th><th>Input</th><th>Expected</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>Arm the system</td><td>Disarmed on the table; one press of any button</td><td>Armed, green LED on, buzzer off</td><td><span class="pass">Pass</span></td></tr>
+      <tr><td>Lift detection</td><td>Armed; surface lost at 1.0 s</td><td>Still armed at 1.15 s; alarm by 1.3 s with green off and buzzer on</td><td><span class="pass">Pass</span></td></tr>
+      <tr><td>Alarm latches</td><td>Alarm on; box set back down</td><td>Alarm still on 2.5 s later</td><td><span class="pass">Pass</span></td></tr>
+      <tr><td>Red LED blinks</td><td>Alarm on; sample the red LED</td><td>On, off, on in 250 ms steps</td><td><span class="pass">Pass</span></td></tr>
+      <tr><td>Correct code</td><td>Alarm on; enter the 4-press passcode</td><td>Disarmed; all LEDs and buzzer off</td><td><span class="pass">Pass</span></td></tr>
+      <tr><td>Wrong code</td><td>Alarm on; enter a code with the last press wrong</td><td>Alarm stays on; LCD shows "Wrong code"</td><td><span class="pass">Pass</span></td></tr>
+      <tr><td>Wrong, then right</td><td>Alarm on; wrong code, then the correct code</td><td>Disarmed</td><td><span class="pass">Pass</span></td></tr>
+      <tr><td>Disarm without alarm</td><td>Armed on the table; enter the passcode</td><td>Disarmed</td><td><span class="pass">Pass</span></td></tr>
+      <tr><td>Entry timeout</td><td>Alarm on; 2 presses, wait 6 s, then the full code</td><td>Partial entry cleared; full code then disarms</td><td><span class="pass">Pass</span></td></tr>
+      <tr><td>Bump filtering</td><td>Armed; surface lost for only 100 ms</td><td>No alarm</td><td><span class="pass">Pass</span></td></tr>
+      <tr><td>Button bounce</td><td>Armed; each passcode press chatters</td><td>Each press counts once; code accepted</td><td><span class="pass">Pass</span></td></tr>
+      <tr><td>No LCD attached</td><td>I2C scan finds no display</td><td>Program still runs, disarmed</td><td><span class="pass">Pass</span></td></tr>
+    </tbody>
+  </table>
+  <p class="note">12 of 12 tests pass. As a check on the tests themselves, breaking the passcode comparison on purpose makes the two wrong-code tests fail. These check the program's logic; sensor range on different surfaces has to be checked on the real box.</p>
+</div></section>
+
+<section class="cp" id="showcase"><div class="wrap">
+  <div class="cpno">Final showcase</div>
+  <h2>The finished project</h2>
+  <p>The enclosure was designed as a finger-jointed box and cut from 1/8-inch plywood. The cut files went through several revisions — a plain box, a version with the LCD window and front-panel holes, and a hinged-lid variant — with kerf compensation so the joints press-fit.</p>
+  <div class="spec">
+    <div><strong>8 × 4 × 3 in</strong>Outer box size</div>
+    <div><strong>1/8 in</strong>Plywood sheet</div>
+    <div><strong>0.006 in</strong>Kerf compensation</div>
+    <div><strong>6 panels</strong>Finger-jointed</div>
+  </div>
+  <div class="gal">
+    <figure>
+      <img src="img/cad-layout.jpg" alt="AutoCAD laser-cut layout of six finger-jointed panels; the front panel has a rectangular LCD window and three round button holes, one end panel has a round hole">
+      <figcaption>AutoCAD laser-cutting layout: six finger-jointed panels. The front panel carries the LCD window and three round holes for the front-panel controls; the end panel has a port for the Pico's USB cable.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/final-enclosure.jpg" alt="Assembled laser-cut plywood box with the LCD showing through the front window and three colored buttons, USB cable leaving the side">
+      <figcaption>Laser-cut enclosure assembled with the electronics installed: LCD in the front window, the front-panel controls beside it, and the USB power cable out the side.</figcaption>
+    </figure>
+  </div>
+  <h3 id="demo">How it works: try it</h3>
+  <p>This panel runs the same logic as <code>main.py</code>, with the same timings: 200 ms to confirm a lift, a 5-second code-entry timeout, and a 250 ms blink. Arm it, lift the box, then stop the alarm with the demo passcode <strong>red, white, blue, red</strong>. Try a wrong code too.</p>
+  <div class="sim">
+    <div class="face" aria-label="Simulated front panel">
+      <div class="lcd" id="lcd" aria-live="polite"><span id="l1">Disarmed</span><span id="l2">Press to arm</span></div>
+      <div class="row">
+        <span class="led g" id="ledG" title="Green LED"></span><small>Armed</small>
+        <span class="led r" id="ledR" title="Red LED"></span><small>Alarm</small>
+        <span class="buzz" id="buzz">Buzzer off</span>
+      </div>
+    </div>
+    <div class="ctrl">
+      <div class="keys">
+        <button type="button" class="key" data-k="R" aria-label="Red button">Red</button>
+        <button type="button" class="key" data-k="W" aria-label="White button">White</button>
+        <button type="button" class="key" data-k="B" aria-label="Blue button">Blue</button>
+      </div>
+      <button type="button" id="lift" aria-pressed="false">Lift the box</button>
+      <label class="snd"><input type="checkbox" id="sound"> Buzzer sound</label>
+      <p class="hint" id="hint">Box is on the table. Press any button to arm.</p>
+    </div>
+  </div>
+
+  <h3>What changed from the plan</h3>
+  <table class="stack">
+    <thead><tr><th>Change</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Disarming by passcode on three buttons (red, white, blue) instead of pressing one button again</td><td>A second press of a single button is easy to guess; a code means only the owner can stop the alarm</td></tr>
+      <tr><td>Added a 16×2 LCD status display next to the LEDs</td><td>Shows the system state in words, so the owner can see clearly whether the box is armed</td></tr>
+      <tr><td>Hinged-lid version of the cut file</td><td>Lets the owner open the box to reach valuables without pulling the joints apart</td></tr>
+    </tbody>
+  </table>
+  <h3>What I learned</h3>
+  <p>Owning one component of a shared system taught me how much of the design is in the interfaces: the button logic only worked once it agreed with the sensor and buzzer code on what "armed" and "alarm" meant. Drawing the flowchart first made that much easier. On the enclosure side, I learned to design around real fabrication limits — kerf, sheet thickness and cut-out clearances — and to iterate on the files rather than expect the first cut to fit.</p>
+</div></section>
+
+<footer><div class="wrap">Kenzo Chinchilla · Electrical and Computer Engineering · GE1501 Cornerstone of Engineering 1, Fall 2026</div></footer>
+<script>{const b=document.getElementById('copy');b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('src').textContent);b.textContent='Copied'}catch(e){b.textContent='Select and copy'}setTimeout(()=>b.textContent='Copy code',2000)})}</script>
+<script>{
+const LIFT=200,TIMEOUT=5000,BLINK=250,CODE='RWBR',$=id=>document.getElementById(id);
+let state='DISARMED',liftStart=null,entry='',entryAt=0,onTable=true,ctx=null,osc=null;
+const msg={DISARMED:['Disarmed','Press to arm'],ARMED:['ARMED','Code to disarm'],ALARM:['!! ALARM !!','Enter code']};
+const hint={DISARMED:'Disarmed. Press any button to arm.',ARMED:'Armed. Lift the box, or enter the code (red, white, blue, red) to disarm.',ALARM:'Alarm! Putting the box back won’t stop it. Enter red, white, blue, red.'};
+const line2=t=>{$('l2').textContent=t};
+function tone(on){if(on&&$('sound').checked){if(!ctx)ctx=new AudioContext();if(!osc){osc=ctx.createOscillator();const g=ctx.createGain();g.gain.value=.05;osc.frequency.value=2600;osc.type='square';osc.connect(g).connect(ctx.destination);osc.start()}}else if(osc){osc.stop();osc=null}}
+function set(s){state=s;liftStart=null;entry='';$('l1').textContent=msg[s][0];$('l2').textContent=msg[s][1];$('ledG').classList.toggle('on',s==='ARMED');$('ledR').classList.remove('on');$('buzz').classList.toggle('on',s==='ALARM');$('buzz').textContent=s==='ALARM'?'Buzzer ON':'Buzzer off';$('hint').textContent=hint[s];tone(s==='ALARM')}
+document.querySelectorAll('.key').forEach(k=>k.addEventListener('click',()=>{
+  if(state==='DISARMED'){set('ARMED');return}
+  entry+=k.dataset.k;entryAt=performance.now();
+  if(entry.length<CODE.length)line2('Code: '+'*'.repeat(entry.length));
+  else if(entry===CODE)set('DISARMED');
+  else{entry='';line2('Wrong code');$('hint').textContent='Wrong code. Nothing changed. Try again.'}}));
+$('lift').addEventListener('click',e=>{onTable=!onTable;e.currentTarget.setAttribute('aria-pressed',String(!onTable));e.currentTarget.textContent=onTable?'Lift the box':'Put it back down'});
+$('sound').addEventListener('change',()=>tone(state==='ALARM'));
+setInterval(()=>{const now=performance.now();
+  if(entry&&now-entryAt>TIMEOUT){entry='';line2('Enter code');$('hint').textContent=hint[state]}
+  if(state==='ARMED'){if(onTable)liftStart=null;else if(liftStart===null)liftStart=now;else if(now-liftStart>=LIFT)set('ALARM')}
+  if(state==='ALARM')$('ledR').classList.toggle('on',Math.floor(now/BLINK)%2===0)},10);
+}</script>
+</body>
+</html>
